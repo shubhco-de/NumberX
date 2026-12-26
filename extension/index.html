@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>NumberX</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; connect-src 'none'">
+<link rel="stylesheet" href="./panel.css"></head>
+<body>
+<main id="panel">
+<header class="row">
+  <div class="brand row"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><defs><linearGradient id="mark" x1=".1" y1=".1" x2="1" y2=".9"><stop stop-color="#ffbd8c"/><stop offset=".95" stop-color="#ff673b"/></linearGradient></defs><g fill="url(#mark)"><path d="M2 25 9 7h5L7 25zM17 15l5.5-8H30l-9 12zM10.7 7h4.9l13.6 18h-7.7L15 16l-6.3 9H3l9-12z"/></g></svg>Number<span>X</span></div>
+  <div class="grow"></div>
+  <button class="i" id="undo" title="Undo (⌘Z)" data-icon="undo"></button>
+  <button class="i" id="redo" title="Redo (⇧⌘Z)" data-icon="redo"></button>
+  <i class="bar"></i>
+  <button id="presets" class="row tool" title="Browse or save presets" data-icon="grid">Presets</button>
+
+  <button class="i" id="menu" title="Panel options" data-icon="dots"></button>
+</header>
+<div class="work">
+<section class="monitor">
+  <div class="row monitorBar"><h2>Preview</h2><div class="grow"></div>
+    <button id="ratio" class="row selectbtn" title="Sequence settings">16:9</button>
+    <i class="bar"></i>
+    <button class="i" id="guides" data-icon="safe" title="Toggle safe guides"></button>
+    <button class="i" id="alpha" data-icon="alpha" title="Toggle transparency grid"></button>
+    <button class="i" id="expand" data-icon="expand" title="Expand preview"></button>
+  </div>
+  <div id="screen" tabindex="0" role="button" aria-label="Play counter preview">
+    <div id="frame"><canvas id="view" width="1280" height="720"></canvas><div id="safeBox" hidden></div></div>
+  </div>
+  <div class="row transport">
+    <button class="i" id="play" data-icon="play" title="Play (Space)"></button>
+    <span id="time"></span><input type="range" id="seek" min="0" max="2.6" step="0.001" aria-label="Preview time"><span id="total"></span>
+    <button class="i" id="loop" data-icon="loop" title="Loop playback"></button>
+  </div>
+  <section id="animations">
+    <div class="row subhead"><h2>Animation</h2><div class="grow"></div><button class="row quiet" id="replay" data-icon="replay">Replay</button></div>
+    <div id="modes" class="grid4"></div>
+  </section>
+</section>
+<section class="inspector">
+ <nav id="tabs" class="row"></nav>
+ <div id="edit"></div>
+</section>
+</div>
+<div id="status" class="row" role="status"><span id="state" class="grow">Connecting to Premiere…</span><button class="quiet" id="refresh" title="Refresh active sequence" data-icon="replay" aria-label="Refresh sequence"></button></div>
+<footer class="row">
+  <button id="timeline" class="row tool" data-icon="timeline" title="Load the selected NumberX counter" aria-label="Load selected counter">Load selected</button>
+  <button id="spec" class="quiet"></button>
+  <div class="grow"></div>
+  <button id="apply" class="action" title="Add a transparent overlay at the start of the selected video clip">Align to clip</button>
+  <button id="create" class="action primary row" data-icon="plus">Create counter</button>
+</footer>
+
+</main>
+<dialog id="dialog"><section id="modal"></section></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="./core.js"></script><script src="./motion.js"></script><script src="./panel.js"></script></body></html>
